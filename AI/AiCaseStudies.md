@@ -104,7 +104,7 @@
      - **유사도 연산:** 질문 벡터를 벡터 DB로 보내 저장된 데이터들과 **코사인 유사도(Cosine Similarity)** 또는 L2 유클리드 거리를 연산. DB는 질문 벡터와 가장 거리가 가까운(유사도가 높은), 즉 5분~10분 전에 적재된 최신 뉴스 벡터를 역추적하여 해당 **원본 텍스트(메타데이터)**를 추출
   5. 컨텍스트 주입 및 LLM 추론 (Context Injection & Inference)
      - **프롬프트 구성:** 벡터 DB에서 검색된 최신 뉴스 텍스트를 사용자의 원래 질문과 결합하여 하나의 거대한 **컨텍스트 포함 프롬프트(Context-infused Prompt)**를 생성
-     - **최종 출력:** 이 프롬프트를 **LLM(대형 언어 모델)**의 입력값(Input Token)으로 전송. LLM은 자체 파라미터를 업데이트(학습)하지 않고, 입력된 프롬프트에 포함된 최신 뉴스 정보를 조건부 데이터(Condition)로 삼아 텍스트 생성 연산을 수행한 뒤, 환각 없이 정확한 사실이 담긴 답변을 출력
+     - **최종 출력:** 이 프롬프트를 **LLM(대형 언어 모델)**의 입력값(Input Token)으로 전송. LLM은 자체 파라미터를 업데이트(학습)하지 않고, 입력된 프롬프트에 포함된 최신 뉴스 정보를 조건부 데이터(Condition)로 삼아 텍스트 생성 연산을 수행한 뒤, 환각 현상을 줄이고 사실에 기반한 정확한 답변을 출력
 
 
 
@@ -251,7 +251,7 @@
 
 - 콘웨이 법칙
 
-  - 시스템을 설계하는 조직은 그 조직의 소통 구조를 닮은 구조를 가진 시스템으로 설계할 것이다.
+  - 시스템을 설계하는 조직은 그 조직의 소통 구조를 닮은 구조를 가진 시스템으로 설계할 것
   - 즉, 소프트웨어 구조는 해당 소프트웨어를 설계/개발하는 조직의 커뮤니케이션 구조를 닮게 된다
   - 조직 자체의 구조 보다는 소통관계, 의사소통 구조가 시스템 구조에 영향을 끼친다.
 
@@ -646,7 +646,7 @@
      - **유사도 연산:** 질문 벡터를 벡터 DB로 보내 저장된 데이터들과 **코사인 유사도(Cosine Similarity)** 또는 L2 유클리드 거리를 연산. DB는 질문 벡터와 가장 거리가 가까운(유사도가 높은), 즉 5분~10분 전에 적재된 최신 뉴스 벡터를 역추적하여 해당 **원본 텍스트(메타데이터)**를 추출
   5. 컨텍스트 주입 및 LLM 추론 (Context Injection & Inference)
      - **프롬프트 구성:** 벡터 DB에서 검색된 최신 뉴스 텍스트를 사용자의 원래 질문과 결합하여 하나의 거대한 **컨텍스트 포함 프롬프트(Context-infused Prompt)**를 생성
-     - **최종 출력:** 이 프롬프트를 **LLM(대형 언어 모델)**의 입력값(Input Token)으로 전송. LLM은 자체 파라미터를 업데이트(학습)하지 않고, 입력된 프롬프트에 포함된 최신 뉴스 정보를 조건부 데이터(Condition)로 삼아 텍스트 생성 연산을 수행한 뒤, 환각 없이 정확한 사실이 담긴 답변을 출력
+     - **최종 출력:** 이 프롬프트를 **LLM(대형 언어 모델)**의 입력값(Input Token)으로 전송. LLM은 자체 파라미터를 업데이트(학습)하지 않고, 입력된 프롬프트에 포함된 최신 뉴스 정보를 조건부 데이터(Condition)로 삼아 텍스트 생성 연산을 수행한 뒤, **환각 현상을 줄이고, 사실에 기반한 정확한 답변을 생성**
 
 - 생성형 AI의 발전
 
@@ -738,7 +738,7 @@
   # XGBoost분류기 모델 생성
   # use_label_encoder=False: 경고 메시지가 뜨는 것을 방지하기 위해 구버전 기능을 끄는 설정
   # eval_metric='logloss': 앞서 배운 "오차를 계산하여 트리들을 구성한다"고 했을 때, 그 오차(손실)를 계산하는 수학적 방식으로 logloss(로그 손실)를 채택하겠다고 지정한 것
-  model = xgb.XGBClassifier(use_label_encoder=False, eval_metric='logloss'
+  model = xgb.XGBClassifier(use_label_encoder=False, eval_metric='logloss')
   
   # 학습
   model.fit(X_train, y_train)
@@ -917,7 +917,7 @@
   prompt = """
   수학에서 함수 단원을 어려워하는 고등학생에게 적합한 연습 문제를 3문제 생성하라.
   각 문제는 난이도 중간, 짧은 설명 포함.
-  ""
+  """
   
   response = client.chat.completions.create(
   model="gpt-4",
@@ -1020,7 +1020,7 @@
     - 관심의 대상이 되는 변수(출력변수, 종속변수)가 없는 데이터 (또는 모든 데이터가 관심이 되는 데이터)
     - 데이터 구조 파악을 위한 군집 분석(K-means Clustering, Gaussian Mixture Model) 및 데이터 분포 파악을 위한 밀도 함수 추정(Kernel Density Estimation 등)이 있음
   - 강화 학습(Reinforced Learning)
-    - 강화 학습은 의사결정 주체**에이전트**가 매 시점 자신의 **상태**를 파악하고 최선의 **행동**을 선택하며, 궁극적으로 '누적 보상을 최대화'하는 최적의 전략**정책**을 배워나가는 과정
+    - 강화 학습은 의사결정 주체 **에이전트**가 매 시점 자신의 **상태**를 파악하고 최선의 **행동**을 선택하며, 궁극적으로 '누적 보상을 최대화'하는 최적의 전략**정책**을 배워나가는 과정
       - **vs 비지도 학습:** 목표(보상 최대화)와 행동 기준(정책)이 명확히 존재
       - **vs 지도 학습:** 주어진 정답 데이터를 단순히 학습하는 데 그치지 않고, 시스템이 직접 행동하며 **새로운 상태, 의사결정 시점, 보상 데이터를 능동적으로 생성**
     - **에이전트 상태 집합(환경)을** \(S\)**, 행동 집합을** \(A\)라고 하면, 에이전트는 **매** \(t\) **시점마다 자신의 상태** \(s_t \in S\)와 이 상태에서 취할 수 있는 행동 \(a \in A(s_t) \subset A\) 가 있다
@@ -1028,7 +1028,7 @@
       - 이 때 \(\pi \)**를 정책(Policy)**이라고 하며, 마지막 \(t\) 시점에서 행동 \(a\)를 취했다면 **다음 시점의 새로운 상태** \(s_{t+1}\)로 변하며 **보상** \(r_{t+1}\)을 받게 되는 것
   
 - 지도학습 - 분류(Classification) 알고리즘
-  1. 거리 기반
+  1. 거리 기반 - kNN
      - 새 데이터와 가까운 이웃들의 다수결로 분류하는 가장 직관적인 방법
      - 게으른 학습(Lazy Learning) : 다른 모델들처럼 복잡한 수학 공식이나 경계면을 미리 학습해두지 않고, 평소에는 데이터를 그대로 기억(저장)만 하고 있다가, 새로운 입력 데이터가 들어오는 순간 실시간으로 거리를 계산하여 예측시작
      - 작동 방식
@@ -1063,7 +1063,7 @@
            
            - 리프 노드(최종 노드)의 예측값(w, 가중치)
              - 트리가 학습을 마친 후 최종 노드(리프 노드)에 도달했을 때, 그 노드에 모인 데이터들의 오차를 해결하기 위해 부여하는 **최종 '보정 수치'**
-             - \(\text{예측값 }(w)=-\frac{\text{방에 있는 오차들의 합}}{\text{데이터 개수}+\lambda }\)
+             - \(\text{예측값 }(w)=\frac{\text{방에 있는 오차들의 합}}{\text{데이터 개수}+\lambda }\)
            
            - 분할 조건 계산 : 유사도 점수와 Gain
            
@@ -1232,7 +1232,7 @@
     - 내부 고객 정보나 개인 정보 등 민감한 데이터를 학습에 사용할 수 없음
     - 따라서, 보안이 확보된 별도 분리된 공간에서 처리
 
-- 검색 증강 생성(Retrieval-Augmented-Generation)
+- 검색 증강 생성(RAG, Retrieval-Augmented-Generation)
 
   - LLM이 답변(생성)을 하기 전에, 외부의 신뢰할 수 있는 지식 베이스에서 관련 정보(검색)를 먼저 찾아와 참조하는 기술
 
@@ -1311,7 +1311,7 @@
         - 사용자의 질문 뒤에, 검색단계에서 찾은 외부 지식 데이터를 참조 컨텍스트로 이어 붙임
       - Generating(생성) : LLM에 전달해 답변 생성하기
         - 증강된 프롬프트를 범용 공용 모델인 **LLM에 전달**
-        - LLM은 자기가 가진 기억(학습 파라미터)에만 의존하지 않고, 눈앞에 주어진 확실한 문서를 기반으로 **환각 없이 정확하고 자연스러운 답변을 생성**하여 사용자에게 제공
+        - LLM은 자기가 가진 기억(학습 파라미터)에만 의존하지 않고, 눈앞에 주어진 확실한 문서를 기반으로 **환각 현상을 줄이고 사실에 기반한 자연스러운 답변을 생성**하여 사용자에게 제공
 
 - 벡터 DB 구축을 위한 RAG 기술의 핵심 4단계
 
@@ -1520,7 +1520,18 @@
     - 생성형 AI 애플리케이션 개발 통합 환경 제공
     - 다양한 컴포넌트들 모듈식으로 결합
 
-  - LECEL(LangChain Expression Language)
+  - 앞 단계와 뒷 단계를 연결하는 LangChain의 구성요소
+
+    1. 프롬프트 템플릿(Prompt Template) - 지시서
+       - 사용자의 입력값을 받아 LLM이 이해할 수 있는 형태의 프롬프트(주문서)를 완성하고 다음 단계로 넘김
+    2. 모델 (LLM/ Chat Model) - AI 두뇌
+       - 앞 단계에서 완성된 프롬프트를 받아 문장을 생성(추론)하고, 그 텍스트 결과물을 다음 단계로 넘김
+    3. Retrieval / Vector DB - 외부 데이터 검색
+       - 필요하다면 LLM에 넘겨주기 직전에 **"벡터 DB에서 관련 문서 찾기"** 단계를 사이에 끼워 넣어, 외부 지식을 포함한 프롬프트를 다음 단계(LLM)로 넘김
+    4. Output Parser - 출력 형식 변환
+       - LLM이 뱉은 가공되지 않은 텍스트를 받아서, 뒷단 프로그램이 바로 쓸 수 있는 구조화된 데이터(예: JSON, List)로 깔끔하게 정제해 최종 마무리
+
+  - LCEL(LangChain Expression Language)
 
     - LangCahin 표현언어
 
@@ -1578,7 +1589,7 @@
       from langchain_core.output_parsers import StrOutputParser
       
       # [프롬프트 템플릿 설계] (딕셔너리 입력 ➔ 프롬프트 객체 출력)
-      prompt = ChatPromptTemplate.from_template("{topic}에 대해 설명해줘.")
+      prompt = ChatPromptTemplate.from_template("{question}에 대해 설명해줘.")
       
       # [llm 연결 모델 정의] (프롬프트 객체 입력 ➔ AI 메시지 출력)
       model = ChatOpenAI(model="gpt-4o", temperature = 0.2)
@@ -1593,18 +1604,7 @@
       # 딱 한 번의 호출(invoke)로 모든 단계가 연쇄 실행됨
       #.content는 AI가 답변한 메시지 주머니(객체)에서 다른 부가 정보(메타데이터)를 다 버리고, "순수한 텍스트 내용물(글자)"만 쏙 빼내기 위해 사용하는 파이썬 문법
       result = chain.invoke({"question": "Transformer 모델의 핵심 아이디어는 무엇인가?"})
-      print("응답:\n", result.content)
-
-  - 앞 단계와 뒷 단계를 연결하는 구성요소
-
-    1. 프롬프트 템플릿(Prompt Template) - 지시서
-       - 사용자의 입력값을 받아 LLM이 이해할 수 있는 형태의 프롬프트(주문서)를 완성하고 다음 단계로 넘김
-    2. 모델 (LLM/ Chat Model) - AI 두뇌
-       - 앞 단계에서 완성된 프롬프트를 받아 문장을 생성(추론)하고, 그 텍스트 결과물을 다음 단계로 넘김
-    3. Retrieval / Vector DB - 외부 데이터 검색
-       - 필요하다면 LLM에 넘겨주기 직전에 **"벡터 DB에서 관련 문서 찾기"** 단계를 사이에 끼워 넣어, 외부 지식을 포함한 프롬프트를 다음 단계(LLM)로 넘김
-    4. Output Parser - 출력 형식 변환
-       - LLM이 뱉은 가공되지 않은 텍스트를 받아서, 뒷단 프로그램이 바로 쓸 수 있는 구조화된 데이터(예: JSON, List)로 깔끔하게 정제해 최종 마무리
+      print("응답:\n", result)
 
   - LangChain 활용 RAG 파이프라인 구성
 
@@ -1634,7 +1634,7 @@
          from langchain_core.prompts import ChatPromptTemplate
          from langchain_core.runnables import RunnablePassthrough
          from langchain_core.output_parsers import StrOutputParser
-         from langchain_text_splitter import RecursiveCharacterTextSplitter
+         from langchain_text_splitters import RecursiveCharacterTextSplitter
          from langchain_core.documents import Document
          ~~~
 
